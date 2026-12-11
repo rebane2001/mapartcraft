@@ -34,5 +34,29 @@
   "1_20": {
     "MCVersion": "1.20",
     "NBTVersion": 3463
+  },
+  "1_21": {
+    "MCVersion": "1.21",
+    "NBTVersion": 3953
+  },
+  "1_21_2": {
+    "MCVersion": "1.21.2",
+    "NBTVersion": 4080
+  },
+  "1_21_4": {
+    "MCVersion": "1.21.4",
+    "NBTVersion": 4189
+  },
+  "1_26_2": {
+    "MCVersion": "1.26.2",
+    "NBTVersion": 4903
+  },
+  "1_26_3": {
+    "MCVersion": "1.26.3",
+    "NBTVersion": 5023
+  },
+  "1_26_4": {
+    "MCVersion": "1.26.4",
+    "NBTVersion": 5136
   }
 }
