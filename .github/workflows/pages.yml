@@ -22,9 +22,11 @@ jobs:
       - run: npm run build
         env:
           NODE_OPTIONS: --openssl-legacy-provider
+          PUBLIC_URL: /
       - run: |
           test -s build/index.html
-          grep -q '/UGN-mapart/static/' build/index.html
+          grep -q 'src="/static/' build/index.html
+          grep -q 'href="/static/' build/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build
