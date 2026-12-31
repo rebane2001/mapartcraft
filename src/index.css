@@ -1,5 +1,7 @@
 :root {
-  --rebaneGreen: #7BAE7F;
+  --rebaneGreen: #67e8f9;
+  --ugn-purple: #a78bfa;
+  color-scheme: dark;
 }
 
 @import url("https://fonts.googleapis.com/css?family=Open+Sans");
@@ -11,7 +13,7 @@
 }
 
 html {
-  background-color: #333;
+  background-color: #090e20;
 }
 
 h1,
@@ -53,3 +55,20 @@ th:first-child {
 .displayNone {
   display: none;
 }
+
+/* UGN cosmic theme: presentation only, no map pixel or texture changes. */
+html { min-height: 100%; background-image: radial-gradient(ellipse at 10% 0%, #30205c 0%, transparent 45%), radial-gradient(ellipse at 95% 5%, #123b58 0%, transparent 40%); background-attachment: fixed; }
+body { max-width: 1800px; color: #e9efff; }
+#root .titleAndLanguages { align-items: center; gap: 1rem; padding: 1.2rem; border: 1px solid #35466b; border-radius: 16px; background: linear-gradient(120deg, #192443, #251c47); }
+.ugn-brand h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.04em; color: #e9efff; }
+.ugn-eyebrow { color: #67e8f9; font-size: .75rem; font-weight: bold; letter-spacing: .16em; text-transform: uppercase; }
+#root .header { padding: .8rem 1rem; margin: 1rem 0; background: #111b35; border: 1px solid #35466b; border-radius: 12px; }
+.ugn-links { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; align-items: center; font-size: .95rem; }
+#root .mapartController > .section, #root .sectionsPreviewSettingsMaterials > .section { border: 1px solid #35466b; border-radius: 12px; background: #111b35; padding: .6rem; margin-bottom: .7rem; }
+#root button, #root select, #root input[type="text"], #root input[type="number"] { color: #e9efff; background-color: #202d4d; border: 1px solid #53668b; border-radius: 5px; }
+#root button:not(:disabled):hover { border-color: #67e8f9; background-color: #30416a; }
+#root button:disabled { opacity: .55; }
+#root :focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+#root a:hover { color: #c4b5fd; }
+#root .fixedMessage { background-color: #111b35; }
+.ugn-footer { margin-top: 1.5rem; padding: 1rem 0; border-top: 1px solid #35466b; color: #b6c3df; font-size: .85rem; text-align: center; }

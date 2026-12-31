@@ -11,7 +11,7 @@ function FAQ(props) {
         <h3>Close</h3>
       </Link>
 
-      <h1>FAQ</h1>
+      <h1>UGN MapArt FAQ</h1>
 
       <h2>How do I get started?</h2>
       <a href="https://youtu.be/bJ-wX68WNHM" target="_blank" rel="noopener noreferrer">

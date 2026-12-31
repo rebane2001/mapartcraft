@@ -1,0 +1,113 @@
+name: Build native apps
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/native-apps.yml'
+      - 'desktop/**'
+      - 'android/**'
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'package.json'
+permissions:
+  contents: read
+concurrency:
+  group: native-apps
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
+      - shell: pwsh
+        run: |
+          Copy-Item -Recurse build desktop/web
+          Copy-Item LICENSE desktop/LICENSE
+          if (!(Test-Path desktop/web/workers/mapCanvas.js)) { throw 'Missing map worker' }
+          if (!(Test-Path desktop/web/workers/nbt.js)) { throw 'Missing export worker' }
+      - working-directory: desktop
+        run: npm install --save-dev electron electron-builder --no-audit --no-fund
+      - working-directory: desktop
+        run: npx electron-builder --win portable --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: desktop/dist/UGN-MapArt-Windows.exe
+          if-no-files-found: error
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
+      - run: |
+          mkdir -p android/app/src/main/assets
+          cp -a build/. android/app/src/main/assets/
+          cp LICENSE android/app/src/main/assets/LICENSE
+          test -s android/app/src/main/assets/workers/mapCanvas.js
+          test -s android/app/src/main/assets/workers/nbt.js
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - run: |
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+      - working-directory: android
+        run: gradle --no-daemon assembleDebug
+      - run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk UGN-MapArt-Android.apk
+          unzip -t UGN-MapArt-Android.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify UGN-MapArt-Android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: UGN-MapArt-Android.apk
+          if-no-files-found: error
+  publish:
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+      - run: |
+          test -s packages/UGN-MapArt-Windows.exe
+          test -s packages/UGN-MapArt-Android.apk
+          cd packages
+          sha256sum UGN-MapArt-Windows.exe UGN-MapArt-Android.apk > SHA256SUMS.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="apps-${GITHUB_SHA:0:12}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" packages/* --clobber
+          else
+            gh release create "$tag" packages/* --target "$GITHUB_SHA" --title "UGN MapArt native apps" --notes "Windows x64 portable EXE (unsigned) and Android 10+ APK (debug signed). Initial device-testing builds. GPL-3.0 source is included in the tagged repository." --latest
+          fi

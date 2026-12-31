@@ -391,6 +391,13 @@ class MapartController extends Component {
   };
 
   downloadBlobFile(downloadBlob, filename) {
+    if (window.UGNAndroid && typeof window.UGNAndroid.save === "function") {
+      const reader = new FileReader();
+      reader.onload = () => window.UGNAndroid.save(filename, String(reader.result).split(",")[1]);
+      reader.onerror = () => alert("Unable to read export data.");
+      reader.readAsDataURL(downloadBlob);
+      return;
+    }
     const downloadURL = window.URL.createObjectURL(downloadBlob);
     const downloadElt = document.createElement("a");
     downloadElt.style = "display: none";
@@ -571,6 +578,8 @@ class MapartController extends Component {
         document.body.style.backgroundSize="100%";
         fetch("https://derpibooru.org/api/v1/json/search/images?q=scenery,score.gte:1000,safe&sf=random&per_page=1").then(req=>req.json()).then(derp=>document.body.style.backgroundImage=`url(${derp.images[0].representations.full})`);
         return null;
+      default:
+        break;
     }
     if (!/^[0-9a-zQ-ZA-P]*$/g.test(encodedPreset)) {
       onCorruptedPreset();

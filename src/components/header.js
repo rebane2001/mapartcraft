@@ -21,6 +21,16 @@ class Header extends Component {
     const { getLocaleString } = this.props;
     return (
       <div className="header">
+        <nav className="ugn-links" aria-label="UGN navigation">
+          <a href="https://universalgaming.us/">UGN Network</a>
+          <a href="https://discord.universalgaming.us/">UGN Discord</a>
+          <a href="https://github.com/Universal-Gaming/UGN-mapart">UGN MapArt GitHub</a>
+        </nav>
+        <div className="ugn-links" aria-label="Native app downloads">
+          <a href="https://github.com/Universal-Gaming/UGN-mapart/releases/latest/download/UGN-MapArt-Windows.exe">Download Windows (.exe)</a>
+          <a href="https://github.com/Universal-Gaming/UGN-mapart/releases/latest/download/UGN-MapArt-Android.apk">Download Android (.apk)</a>
+          <a href="https://github.com/Universal-Gaming/UGN-mapart/releases">App releases and source</a>
+        </div>
         <h3>
           <Link to={`/${![undefined, "en"].includes(this.props.countryCode) ? this.props.countryCode + "/" : ""}faq`}>
             <span className="FAQTextButton">{getLocaleString("FAQ/FAQ")}</span>
@@ -75,7 +85,7 @@ class Header extends Component {
           <br></br>
           <em>
             {getLocaleString("DESCRIPTION/9")}
-            <a href="/mapartcraft/classic" target="_blank" rel="noopener noreferrer">
+            <a href="https://rebane2001.com/mapartcraft/classic" target="_blank" rel="noopener noreferrer">
               {getLocaleString("DESCRIPTION/10")}
             </a>
             {"."}

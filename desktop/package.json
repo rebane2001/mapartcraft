@@ -1,0 +1,27 @@
+{
+  "name": "ugn-mapart-desktop",
+  "version": "1.0.0",
+  "description": "UGN MapArt desktop",
+  "main": "main.cjs",
+  "private": true,
+  "author": "Universal Gaming Network",
+  "license": "GPL-3.0",
+  "build": {
+    "appId": "us.universalgaming.mapart",
+    "productName": "UGN MapArt",
+    "files": [
+      "main.cjs",
+      "web/**/*",
+      "LICENSE"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "artifactName": "UGN-MapArt-Windows.exe"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  }
+}

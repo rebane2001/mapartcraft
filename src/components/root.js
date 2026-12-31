@@ -62,11 +62,12 @@ class Root extends Component {
     return (
       <React.Fragment>
         <div className="titleAndLanguages">
-          <span><h1>MapartCraft</h1>{this.props.match.params.countryCode && this.props.match.params.countryCode !== "en" && <small>{this.getLocaleString("TRANSLATION/CREDITS")}</small>}</span>
+          <span className="ugn-brand"><span className="ugn-eyebrow">Universal Gaming Network</span><h1>UGN MapArt</h1>{this.props.match.params.countryCode && this.props.match.params.countryCode !== "en" && <small>{this.getLocaleString("TRANSLATION/CREDITS")}</small>}</span>
           <Languages />
         </div>
         <Header getLocaleString={this.getLocaleString} countryCode={this.props.match.params.countryCode} />
         <MapartController getLocaleString={this.getLocaleString} onCorruptedPreset={this.showCorruptedPresetWarning} />
+        <footer className="ugn-footer">UGN MapArt · Based on <a href="https://github.com/rebane2001/mapartcraft">MapartCraft</a> · GPL-3.0</footer>
         <div className="fixedMessages">
           {displayingEdgeWarning ? (
             <div className="fixedMessage">

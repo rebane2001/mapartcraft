@@ -4,16 +4,17 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="author" content="rebane2001">
-    <meta name="description" content="A Minecraft mapart schematic and map.dat generator">
-    <meta property="og:title" content="MapartCraft">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://rebane2001.com/mapartcraft/">
-    <meta property="og:image" content="https://rebane2001.com/mapartcraft/images/preview.png">
-    <meta property="og:image:alt" content="preview" />
+    <meta name="author" content="Universal Gaming Network; original MapartCraft by rebane2001">
+    <meta name="theme-color" content="#090e20">
+    
+    
+    
+    
+    
+    
     <meta property="og:image:type" content="image/png">
-    <meta property="og:description" content="A Minecraft mapart schematic and map.dat generator">
-    <meta property="og:site_name" content="MapartCraft">
+    
+    
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="de_DE">
     <meta property="og:locale:alternate" content="eo">
@@ -27,12 +28,45 @@
     <meta property="og:locale:alternate" content="zh-Hans">
     <meta property="og:locale:alternate" content="zh-Hant">
     <link rel="icon" href="%PUBLIC_URL%/images/favicon.ico" />
-    <title>MapartCraft</title>
+    <title>UGN MapArt — Minecraft Map Art &amp; Schematic Generator</title>
+  <meta name="description" content="Turn images into Minecraft map art. Explore UGN MapArt’s map.dat and schematic generator for creating custom in-game artwork.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mapart.universalgaming.us/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UGN MapArt">
+  <meta property="og:title" content="UGN MapArt — Minecraft Map Art &amp; Schematic Generator">
+  <meta property="og:description" content="Turn images into Minecraft map art. Explore UGN MapArt’s map.dat and schematic generator for creating custom in-game artwork.">
+  <meta property="og:url" content="https://mapart.universalgaming.us/index.html">
+  <meta property="og:image" content="https://mapart.universalgaming.us/images/preview.png">
+  <meta property="og:image:alt" content="preview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UGN MapArt — Minecraft Map Art &amp; Schematic Generator">
+  <meta name="twitter:description" content="Turn images into Minecraft map art. Explore UGN MapArt’s map.dat and schematic generator for creating custom in-game artwork.">
+  <meta name="twitter:image" content="https://mapart.universalgaming.us/images/preview.png">
+  <meta name="twitter:image:alt" content="preview">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"UGN MapArt","url":"https://mapart.universalgaming.us/index.html","description":"Turn images into Minecraft map art. Explore UGN MapArt’s map.dat and schematic generator for creating custom in-game artwork."}</script>
+<style>#ugn-visit-counter{display:inline-flex;align-items:center;vertical-align:middle;width:max-content;max-width:100%;padding:4px 7px;border:1px solid #514373;border-radius:6px;background:#10162a;color:#e6edff;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:0;white-space:nowrap;pointer-events:none;box-sizing:border-box}#ugn-visit-counter img{display:block;height:20px;width:auto;max-width:100%;object-fit:contain}#ugn-visit-counter[hidden],#ugn-visit-counter [hidden]{display:none!important}#ugn-visit-counter{display:flex;margin:6px auto}</style>
 </head>
 
 <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
+    <span id="ugn-visit-counter" title="Total page visits, including repeat visits" hidden><span id="ugn-visit-fallback" role="status">Visits: …</span><img id="ugn-visit-badge" alt="Total page visits, including repeat visits" height="20" referrerpolicy="no-referrer" hidden></span><div id="root"></div>
+<script>
+/* UGN public page-visit counter; no requests on local previews. */
+(function(){
+ const official=location.hostname==="mapart.universalgaming.us";
+ const legacy=location.hostname==='universal-gaming.github.io'&&(location.pathname==="/UGN-mapart"||location.pathname.startsWith("/UGN-mapart/"));
+ if(location.protocol!=='https:'||(!official&&!legacy))return;
+ const counter=document.getElementById('ugn-visit-counter'),fallback=document.getElementById('ugn-visit-fallback'),badge=document.getElementById('ugn-visit-badge');
+ if(!counter||!fallback||!badge||badge.hasAttribute('src'))return;
+ counter.hidden=false;
+ const unavailable=()=>{badge.hidden=true;fallback.hidden=false;fallback.textContent='Visits: —';counter.title='Visit counter unavailable';};
+ const timeout=setTimeout(unavailable,10000);
+ badge.onload=()=>{clearTimeout(timeout);badge.hidden=false;fallback.hidden=true;counter.title='Total page visits, including repeat visits';};
+ badge.onerror=()=>{clearTimeout(timeout);unavailable();};
+ badge.src="https://hits.sh/universal-gaming.github.io/UGN-mapart.svg?view=total&style=flat-square&label=Visits&color=4b367f&labelColor=10162a";
+})();
+</script>
 </body>
 
 </html>

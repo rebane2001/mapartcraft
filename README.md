@@ -1,26 +1,41 @@
-# MapartCraft
+# UGN MapArt
 
-A Minecraft mapart schematic and map.dat generator, designed to be feasible for both server admins and survival players on servers like 2b2t, running in your browser.
+**Universal Gaming Network · Minecraft creator tools**
 
-# Requirements
+[Launch UGN MapArt](https://universal-gaming.github.io/UGN-mapart/) · [UGN Network](https://universalgaming.us/) · [Discord](https://discord.universalgaming.us/) · [Build status](https://github.com/Universal-Gaming/UGN-mapart/actions)
 
-MapartCraft is a static website written in ReactJS; running and building requires NPM / Node. Extra scripts in `tools` are written in Python3. `tools/addColoursJSONBlock.py` optionally uses [ImageMagick](https://imagemagick.org/) to manage `src/images/textures.png`.
+UGN MapArt is a cosmic-themed fork of [MapartCraft](https://github.com/rebane2001/mapartcraft), a browser-based Minecraft map art generator for survival builders and server administrators.
 
-# Building
+## Features
 
-1. Acquire packages with `npm install`.
-2. Build using `npm run build`, or run a debug version with `npm run start`.
-3. Alternatively use the shell script `build.sh` for deployment on Linux. This will also copy a `.htaccess` file to the build folder for use with Apache.
+- Convert images into Minecraft map art with block palettes, dithering and staircasing.
+- Preview maps, inspect material requirements and use custom blocks and presets.
+- Export NBT structures, map data and supported split ZIP downloads.
+- Use the original multilingual interface and FAQ.
+...
+## Native apps
 
-The default build settings assume the app is being hosted at https://YOUR-SITE-HERE.com/mapartcraft. To change the folder from which the site is hosted modify the following:
+[Windows portable EXE](https://github.com/Universal-Gaming/UGN-mapart/releases/latest/download/UGN-MapArt-Windows.exe) · [Android APK](https://github.com/Universal-Gaming/UGN-mapart/releases/latest/download/UGN-MapArt-Android.apk)
 
-- `homepage` in `package.json`
-- `basename` in the Router in `src/app.js`
-- The `RewriteRule` in `buildSources/apache/.htaccess` if using Apache
+Both packages bundle the website and processing workers locally. Windows uses Electron; Android uses WebView and saves exports to Downloads. Android requires Android 10 or later. Initial APKs are debug-signed test builds; Windows packages are unsigned. Download links become available after the native build and publication workflow succeeds. Source is available in this repository under GPL-3.0.
 
-# Usage
+## Development
 
-Visit [MapartCraft](https://rebane2001.com/mapartcraft) on [rebane2001.com](https://rebane2001.com) or use a mirror on [web.archive.org](https://web.archive.org/web/*/https://rebane2001.com/mapartcraft). However, it is recommended to use the [rebane2001.com](https://rebane2001.com/mapartcraft) site as it is always up to date with new features and bugfixes.
+The application uses React and runs as a static site. Use Node.js 22 and the OpenSSL legacy provider for the existing build toolchain.
+
+```sh
+npm install
+NODE_OPTIONS=--openssl-legacy-provider npm start
+NODE_OPTIONS=--openssl-legacy-provider npm run build
+```
+
+The environment assignment above is for POSIX shells. On PowerShell, set `$env:NODE_OPTIONS = '--openssl-legacy-provider'` before running the npm commands.
+
+GitHub Actions builds the master branch and deploys the build directory to GitHub Pages. The public asset base is `/UGN-mapart`; hash routing supports navigation without server rewrite rules. Optional upstream tools use Python 3 and ImageMagick.
+
+## License and upstream
+
+UGN MapArt retains the original GPL-3.0 license and upstream attribution. The UGN changes focus on presentation and static hosting; the original MapartCraft project remains available at [rebane2001.com/mapartcraft](https://rebane2001.com/mapartcraft/).
 
 # Credits/Thanks
 

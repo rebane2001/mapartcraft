@@ -1,7 +1,7 @@
 import React, { Component, createRef } from "react";
 
 import Tooltip from "../tooltip";
-import MapCanvasWorker from "./workers/mapCanvas.jsworker"; // FINALLY got this to work; .js gets imported as code, anything else as URL
+
 
 import BackgroundColourModes from "./json/backgroundColourModes.json";
 import CropModes from "./json/cropModes.json";
@@ -21,7 +21,7 @@ class MapPreview extends Component {
     workerProgress: 0,
   };
 
-  mapCanvasWorker = new Worker(MapCanvasWorker);
+  mapCanvasWorker = null;
 
   constructor(props) {
     super(props);
@@ -51,7 +51,6 @@ class MapPreview extends Component {
     ];
     return (
       newProps.uploadedImage !== null &&
-      prevState.workerProgress === newState.workerProgress &&
       !propChanges.every((elt) => {
         return elt === true;
       })
@@ -86,7 +85,6 @@ class MapPreview extends Component {
     ];
     return (
       newProps.uploadedImage !== null &&
-      prevState.workerProgress === newState.workerProgress &&
       !propChanges.every((elt) => {
         return elt === true;
       })
@@ -259,7 +257,7 @@ class MapPreview extends Component {
   }
 
   updateCanvas_display() {
-    this.mapCanvasWorker.terminate();
+    if (this.mapCanvasWorker) this.mapCanvasWorker.terminate();
     const { canvasRef_source, canvasRef_display } = this;
     const {
       coloursJSON,
@@ -279,7 +277,20 @@ class MapPreview extends Component {
     const ctx_source = canvasRef_source.current.getContext("2d");
     const canvasImageData = ctx_source.getImageData(0, 0, ctx_source.canvas.width, ctx_source.canvas.height);
     const t0 = performance.now();
-    this.mapCanvasWorker = new Worker(MapCanvasWorker);
+    // Show the uploaded image immediately while the processed map is calculated.
+    canvasRef_display.current.getContext("2d").putImageData(canvasImageData, 0, 0);
+    this.setState({ workerProgress: 0, previewError: null });
+    onMapPreviewWorker_begin();
+    const handleWorkerError = (event) => {
+      this.setState({ workerProgress: 0, previewError: "Map processing failed: " + (event && event.message ? event.message : "Worker could not load or execute. Change a setting to retry.") });
+    };
+    try {
+      this.mapCanvasWorker = new Worker(process.env.PUBLIC_URL + "/workers/mapCanvas.js");
+    } catch (error) {
+      handleWorkerError(error);
+      return;
+    }
+    this.mapCanvasWorker.onerror = handleWorkerError;
     this.mapCanvasWorker.onmessage = (e) => {
       if (e.data.head === "PIXELS_MATERIALS_CURRENTSELECTEDBLOCKS") {
         const t1 = performance.now();
@@ -296,7 +307,6 @@ class MapPreview extends Component {
         this.setState({ workerProgress: e.data.body });
       }
     };
-    onMapPreviewWorker_begin();
     this.mapCanvasWorker.postMessage({
       head: "PIXELS",
       body: {
@@ -332,7 +342,7 @@ class MapPreview extends Component {
   };
 
   componentWillUnmount() {
-    this.mapCanvasWorker.terminate();
+    if (this.mapCanvasWorker) this.mapCanvasWorker.terminate();
   }
 
   render() {
@@ -345,11 +355,13 @@ class MapPreview extends Component {
       onFileDialogEvent,
       uploadedImage,
     } = this.props;
-    const { mapPreviewSizeScale, workerProgress } = this.state;
+    const { mapPreviewSizeScale, workerProgress, previewError } = this.state;
     return (
       <div className="section mapPreviewDiv">
         <h2>{getLocaleString("MAP-PREVIEW/TITLE")}</h2>
-        <input type="file" className="imgUpload" ref={this.fileInputRef} onChange={onFileDialogEvent} />
+        <input type="file" accept="image/*" className="imgUpload" ref={this.fileInputRef} onChange={onFileDialogEvent} />
+        <button type="button" onClick={() => this.fileInputRef.current.click()}>Upload image</button>
+        {previewError && <p role="alert">{previewError}</p>}
         <div>
           <span
             className="gridOverlay"
