@@ -12,7 +12,7 @@ UGN MapArt is a cosmic-themed fork of [MapartCraft](https://github.com/rebane200
 - Preview maps, inspect material requirements and use custom blocks and presets.
 - Export NBT structures, map data and supported split ZIP downloads.
 - Use the original multilingual interface and FAQ.
-
+...
 ## Native apps
 
 [Windows portable EXE](https://github.com/Universal-Gaming/UGN-mapart/releases/latest/download/UGN-MapArt-Windows.exe) · [Android APK](https://github.com/Universal-Gaming/UGN-mapart/releases/latest/download/UGN-MapArt-Android.apk)
